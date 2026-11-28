@@ -16,7 +16,11 @@ def get_box_art(rom_name):
     for folder in ["Named_Logos", "Named_Boxarts"]:
         url = resolve_image(folder, filename)
         if url:
-            return url 
+            proxied = f"http://wsrv.nl/?url={url}&w=512&h=512&fit=contain"
+            if len(proxied) <= 256:
+                return proxied
+            if len(url) <= 256:
+                return url
 
     return FALLBACK_IMAGE
 

@@ -5,7 +5,10 @@ def get_snes9x_title():
     for app_name, titles in getAllAppsWindowsTitles().items():
         if "snes9x" in app_name.lower():
             if titles:
-                return titles[0]
+            #     return titles[0]
+                for title in titles:
+                    if "snes9x" in title.lower():
+                        return title
     return None
 
 def parse_game_title(raw_title):
