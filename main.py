@@ -27,7 +27,7 @@ try:
         except PyPresenceException as e:
             print(e)
         last_title = raw_title
-        time.sleep(3)
+        time.sleep(5)
 
 except KeyboardInterrupt:
     rpc.clear()

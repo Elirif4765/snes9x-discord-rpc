@@ -4,6 +4,22 @@ from urllib.parse import quote
 BASE_URL = "https://raw.githubusercontent.com/libretro-thumbnails/Nintendo_-_Super_Nintendo_Entertainment_System/master/"
 FALLBACK_IMAGE = "snes9x_logo"
 
+short_links = {}
+
+def shorten(url):
+    if url in short_links:
+        return short_links[url]
+    try:
+        r = requests.get("https://da.gd/s", params={"url": url}, timeout=5)
+        short = r.text.strip()
+        if r.ok and short.startswith("https://da.gd/"):
+            short_links[url] = short
+            return short
+        print("shortener failed:", r.status_code, short[:100])
+    except requests.RequestException as e:
+        print(e)
+    return None
+
 def get_box_art(rom_name):
     if not rom_name:
         return FALLBACK_IMAGE
@@ -16,12 +32,10 @@ def get_box_art(rom_name):
     for folder in ["Named_Logos", "Named_Boxarts"]:
         url = resolve_image(folder, filename)
         if url:
-            proxied = f"http://wsrv.nl/?url={url}&w=512&h=512&fit=contain"
-            if len(proxied) <= 256:
-                return proxied
-            if len(url) <= 256:
-                return url
-
+            short = shorten(url)
+            if short:
+                return f"https://wsrv.nl/?url={short}&w=512&h=512&fit=contain"
+        
     return FALLBACK_IMAGE
 
 

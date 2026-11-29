@@ -17,6 +17,12 @@ def parse_game_title(raw_title):
 
     rom_name = raw_title.rsplit(" - ", 1)[0]
     display_name = re.sub(r"\s*[\(\[].*?[\)\]]", "", rom_name).strip()
+    for article in ["The", "A", "An"]:
+        tag = f", {article}"
+        if tag in display_name:
+            part, rest = display_name.split(tag, 1)
+            display_name = f"{article} {part}{rest}"
+            
     return rom_name, display_name
 
 if __name__ == "__main__":
