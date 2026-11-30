@@ -1,15 +1,14 @@
-from pywinctl import getAllAppsWindowsTitles
 import re
+import win32gui
 
 def get_snes9x_title():
-    for app_name, titles in getAllAppsWindowsTitles().items():
-        if "snes9x" in app_name.lower():
-            if titles:
-            #     return titles[0]
-                for title in titles:
-                    if "snes9x" in title.lower():
-                        return title
-    return None
+    try:
+        hwnd = win32gui.FindWindow("Snes9x: WndClass", None)
+        if not hwnd:
+            return None
+        return win32gui.GetWindowText(hwnd) or None
+    except win32gui.error:
+        return None
 
 def parse_game_title(raw_title):
     if not raw_title or " - snes9x" not in raw_title.lower():

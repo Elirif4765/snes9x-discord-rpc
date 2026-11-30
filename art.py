@@ -20,7 +20,7 @@ def shorten(url):
         print(e)
     return None
 
-def get_box_art(rom_name):
+def get_art(rom_name):
     if not rom_name:
         return FALLBACK_IMAGE
 
@@ -67,6 +67,6 @@ def resolve_image(folder, filename):
     
 
 if __name__ == "__main__":
-    print(get_box_art("Legend of Zelda, The - A Link to the Past (USA)"))
-    print(get_box_art("Super Mario World (USA)"))
-    print(get_box_art("Some Fake Game (USA)"))
+    print(get_art("Legend of Zelda, The - A Link to the Past (USA)"))
+    print(get_art("Super Mario World (USA)"))
+    print(get_art("Some Fake Game (USA)"))
